@@ -61,4 +61,6 @@ public class Kategori {
     public String toString() {
         return nama;
     }
+    
+    
 }

@@ -1,6 +1,7 @@
 package model;
 import exception.*;
 import java.time.LocalDate;
+import java.util.Optional;
 /**
  *
  * @author Sofwan
@@ -46,5 +47,10 @@ public class Pengeluaran extends Transaksi {
     @Override
     public String toString() {
         return super.toString() + "  [" + kategori + "]";
+    }
+    
+    @Override
+    public Optional<Kategori> getKategoriTerkait() {
+        return Optional.of(kategori);
     }
 }

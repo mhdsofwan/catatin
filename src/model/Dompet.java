@@ -60,6 +60,13 @@ public class Dompet {
     public String getNama() {
         return nama;
     }
+    
+    public void setNama(String nama) throws DataTidakValidException {
+        if (nama == null || nama.isBlank()) {
+            throw new DataTidakValidException("Nama dompet tidak boleh kosong.");
+        }
+        this.nama = nama.trim();
+    }
 
     public long getSaldo() {
         return saldo;

@@ -73,6 +73,13 @@ public class Anggaran {
     public long getBatas() {
         return batas;
     }
+    
+    public void setBatas(long batas) throws DataTidakValidException {
+        if (batas <= 0) {
+            throw new DataTidakValidException("Batas anggaran harus lebih dari 0.");
+        }
+    this.batas = batas;
+    }
 
     public long getTerpakai() {
         return terpakai;
