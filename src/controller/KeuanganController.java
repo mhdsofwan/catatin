@@ -1,11 +1,14 @@
 package controller;
 import dao.*;
+import export.EksporStrategy;
 import exception.*;
 import laporan.*;
 import model.*;
 
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.YearMonth;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
@@ -186,5 +189,16 @@ public class KeuanganController {
 
     public Laporan laporanPerKategori(YearMonth bulan) throws AplikasiException {
         return new LaporanPerKategori(bulan, totalPerKategori(bulan));
+    }
+
+    /**
+     * Mengekspor laporan satu bulan ke berkas memakai strategi yang dipilih pengguna.
+     * Controller tidak tahu format berkasnya; seluruh penulisan diserahkan ke {@code strategi}.
+     */
+    public void eksporLaporan(YearMonth bulan, EksporStrategy strategi, Path tujuan) throws AplikasiException {
+        List<Transaksi> transaksi = new ArrayList<>(filterBulan(bulan));
+        transaksi.sort(Comparator.comparing(Transaksi::getTanggal).thenComparing(Transaksi::getId));
+        List<Laporan> ringkasan = List.of(laporanBulanan(bulan), laporanPerKategori(bulan));
+        strategi.tulis(bulan, transaksi, ringkasan, tujuan);
     }
 }
