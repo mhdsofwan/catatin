@@ -1,2 +1,15 @@
+# Hasil build NetBeans/Ant
 /build/
 /dist/
+
+# Pengaturan pribadi NetBeans
+/nbproject/private/
+
+# Konfigurasi database lokal.
+/src/db.properties
+
+# Berkas editor lain (jika pernah dibuka di IDE lain)
+.idea/
+*.iml
+.vscode/
+*.class
