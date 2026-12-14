@@ -42,6 +42,17 @@ Ada 21 tes: 4 uji nilai batas (saldo dan anggaran), uji polimorfisme, validasi i
 
 Pola desain: **MVC**, **DAO**, **Strategy**.
 
+## Diagram Kelas
+
+![Arsitektur](docs/arsitektur.png)
+![Model dan domain](docs/domain.png)
+![View](docs/view.png)
+![Controller](docs/controller.png)
+![DAO](docs/dao.png)
+![Laporan](docs/laporan.png)
+![Export](docs/export.png)
+![Exception](docs/exception.png)
+
 ## Atribusi penggunaan AI
 Rancangan arsitektur, kerangka kode awal, dan kerangka tes dibuat dengan bantuan **Claude (Anthropic)**.
 Bagian yang dibantu ditandai komentar `[ATRIBUSI AI]` pada berkas terkait. Seluruh kode telah dibaca,
