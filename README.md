@@ -16,7 +16,7 @@ Teknologi: Java, Swing, MySQL (JDBC), NetBeans (Ant), JUnit 4.
 
 ## Cara menjalankan
 1. Pasang **JDK 17+**, **MySQL**, dan **NetBeans** (proyek Java with Ant).
-2. Buat database dengan menjalankan `sql/schema.sql` di MySQL.
+2. Buat database dengan menjalankan `pengeluaran.sql` di MySQL.
 3. Salin `src/db.properties.example` menjadi `src/db.properties`, lalu isi user dan password MySQL Anda.
 4. Pastikan driver `mysql-connector-j` ada di Libraries proyek.
 5. Buka proyek di NetBeans, jadikan `Main` sebagai kelas utama, lalu **Run**.
