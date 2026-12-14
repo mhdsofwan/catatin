@@ -117,7 +117,18 @@ public class KeuanganController {
 
     // ------------------------------------------------------------ transaksi
 
-    /** Mencatat pengeluaran; saldo dompet dan anggaran ikut diperbarui secara atomik oleh DAO. */
+    /**
+        * Mencatat pengeluaran baru. Saldo dompet dan pemakaian anggaran diperbarui secara atomik
+        * oleh DAO dalam satu transaksi database (commit, atau rollback bila gagal).
+        *
+        * @param tanggal    tanggal pengeluaran
+        * @param keterangan deskripsi singkat, tidak boleh kosong
+        * @param nominal    jumlah rupiah, harus lebih dari 0
+        * @param dompet     dompet sumber dana
+        * @param kategori   kategori pengeluaran
+        * @return pengeluaran yang sudah tersimpan (berisi id dari database)
+        * @throws AplikasiException bila data tidak valid, saldo tidak cukup, anggaran terlampaui, atau database gagal
+    */
     public Pengeluaran catatPengeluaran(LocalDate tanggal, String keterangan, long nominal,
                                         Dompet dompet, Kategori kategori) throws AplikasiException {
         Pengeluaran pengeluaran = new Pengeluaran(tanggal, keterangan, nominal, dompet, kategori);
@@ -192,9 +203,14 @@ public class KeuanganController {
     }
 
     /**
-     * Mengekspor laporan satu bulan ke berkas memakai strategi yang dipilih pengguna.
-     * Controller tidak tahu format berkasnya; seluruh penulisan diserahkan ke {@code strategi}.
-     */
+        * Mengekspor laporan satu bulan ke berkas memakai strategi yang dipilih pengguna.
+        * Controller tidak tahu format berkasnya; seluruh penulisan diserahkan ke {@code strategi}.
+        *
+        * @param bulan   bulan laporan
+        * @param strategi format ekspor (misalnya {@code EksporCsv} atau {@code EksporTxt})
+        * @param tujuan  lokasi berkas hasil
+        * @throws AplikasiException bila data gagal dibaca atau berkas gagal ditulis
+    */
     public void eksporLaporan(YearMonth bulan, EksporStrategy strategi, Path tujuan) throws AplikasiException {
         List<Transaksi> transaksi = new ArrayList<>(filterBulan(bulan));
         transaksi.sort(Comparator.comparing(Transaksi::getTanggal).thenComparing(Transaksi::getId));

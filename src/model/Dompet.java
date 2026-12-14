@@ -4,14 +4,17 @@ import exception.*;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+
 /**
  *
  * @author Sofwan
  */
+
 /**
  * Tempat menyimpan uang (Tunai, Bank, E-Wallet). Memiliki daftar transaksi (agregasi):
  * transaksi tetap ada walau dompet tidak lagi dipakai oleh objek lain.
  */
+
 public class Dompet {
 
     private long id;
@@ -37,9 +40,12 @@ public class Dompet {
     }
 
     /**
-     * Menerapkan transaksi ke saldo. Perubahan baru dilakukan setelah dipastikan saldo tidak
-     * menjadi negatif, sehingga bila gagal keadaan dompet tidak berubah.
-     */
+        * Menerapkan transaksi ke saldo dompet. Perubahan baru dilakukan setelah dipastikan saldo tidak
+        * menjadi negatif, sehingga bila gagal keadaan dompet tidak berubah.
+        *
+        * @param transaksi transaksi yang dampaknya dihitung lewat {@code hitungDampakSaldo()} (polimorfisme)
+        * @throws SaldoTidakCukupException bila saldo setelah transaksi akan kurang dari nol
+    */
     public void terapkan(Transaksi transaksi) throws SaldoTidakCukupException {
         long dampak = transaksi.hitungDampakSaldo();
         if (saldo + dampak < 0) {

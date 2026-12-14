@@ -6,6 +6,8 @@ import java.time.YearMonth;
  *
  * @author Sofwan
  */
+
+
 /** Batas pengeluaran untuk satu kategori pada satu bulan. */
 public class Anggaran {
 
@@ -38,13 +40,25 @@ public class Anggaran {
         this(0, kategori, bulan, batas, 0);
     }
 
-    /** Memeriksa tanpa mengubah apa pun; melempar eksepsi bila tambahan melewati batas. */
+    /**
+        * Memeriksa apakah tambahan pemakaian masih dalam batas, tanpa mengubah data apa pun.
+        * Pemakaian yang tepat sama dengan batas masih diperbolehkan.
+        *
+        * @param tambahan nominal pengeluaran baru dalam rupiah
+        * @throws AnggaranTerlampauiException bila total pemakaian akan melebihi batas
+    */
     public void periksa(long tambahan) throws AnggaranTerlampauiException {
         if (terpakai + tambahan > batas) {
             throw new AnggaranTerlampauiException(kategori.getNama(), batas, terpakai + tambahan);
         }
     }
 
+    /**
+        * Menambah pemakaian anggaran setelah lolos pemeriksaan {@link #periksa(long)}.
+        *
+        * @param tambahan nominal pengeluaran baru dalam rupiah
+        * @throws AnggaranTerlampauiException bila total pemakaian akan melebihi batas; pemakaian tidak berubah
+    */
     public void tambahPemakaian(long tambahan) throws AnggaranTerlampauiException {
         periksa(tambahan);
         terpakai += tambahan;
