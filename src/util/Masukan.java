@@ -1,4 +1,4 @@
- package util;
+package util;
 
  import exception.DataTidakValidException;
 
@@ -50,7 +50,11 @@ public final class Masukan {
         if (teks == null || teks.isBlank()) {
             throw new DataTidakValidException("Nominal tidak boleh kosong.");
         }
-        String bersih = teks.trim().replaceAll("(?i)^rp", "").replace(".", "").replace(" ", "");
+        String mentah = teks.trim().replaceAll("(?i)^rp", "").trim();
+        if (!mentah.matches("\\d{1,15}|\\d{1,3}(\\.\\d{3})+")) {
+            throw new DataTidakValidException("Nominal harus berupa angka bulat positif, misalnya 25000 atau 25.000.");
+        }
+        String bersih = mentah.replace(".", "");
         if (!bersih.matches("\\d{1,15}")) {
             throw new DataTidakValidException("Nominal harus berupa angka bulat positif, misalnya 25000 atau 25.000.");
         }
