@@ -1,4 +1,4 @@
-# CATATIN – Pencatat Keuangan Bulanan
+# CATATIN – Pencatat Keuangan Selama Sebulan
 
 Aplikasi desktop untuk mencatat pemasukan dan pengeluaran selama sebulan: dompet, kategori,
 anggaran per kategori, transaksi, serta laporan yang dapat diekspor ke CSV/TXT.
